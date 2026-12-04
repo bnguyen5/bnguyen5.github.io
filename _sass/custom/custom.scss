@@ -847,3 +847,145 @@ table.course-honor-table {
     display: none;
   }
 }
+
+/* Course page: image lightbox (used for the poster session flyer). Links with
+   data-lightbox open here; without JS they still open the image in a new tab. */
+.course-tag--event::before {
+  content: none;
+}
+
+.course-lightbox {
+  width: min(94vw, 880px);
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  overflow: hidden;
+  color: #25312f;
+  border: 0;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(37, 18, 72, 0.35);
+}
+
+.course-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  animation: course-lightbox-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.course-lightbox::backdrop {
+  background: rgba(37, 18, 72, 0.62);
+  backdrop-filter: blur(4px);
+  animation: course-lightbox-fade 0.24s ease-out;
+}
+
+.course-lightbox.is-closing {
+  animation: course-lightbox-out 0.18s ease-in forwards;
+}
+
+.course-lightbox.is-closing::backdrop {
+  animation: course-lightbox-fade 0.18s ease-in reverse forwards;
+}
+
+.course-lightbox__bar {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem 0.7rem 1.1rem;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #3d1a78, #5733a0 58%, #078d70);
+}
+
+.course-lightbox__title {
+  flex: 1;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.course-lightbox__link,
+.course-lightbox__link:visited {
+  color: #fff !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  opacity: 0.85;
+}
+
+.course-lightbox__link:hover,
+.course-lightbox__link:focus {
+  opacity: 1;
+  text-decoration: underline !important;
+}
+
+.course-lightbox__close {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.course-lightbox__close:hover,
+.course-lightbox__close:focus-visible {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.course-lightbox__body {
+  overflow: auto;
+  background: #f6f8f7;
+  overscroll-behavior: contain;
+}
+
+.course-lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 6rem);
+  margin: 0 auto;
+  cursor: zoom-in;
+}
+
+/* Click the image to see it at full width and scroll through it. */
+.course-lightbox.is-zoomed .course-lightbox__img {
+  max-height: none;
+  width: 100%;
+  cursor: zoom-out;
+}
+
+html.course-lightbox-lock {
+  overflow: hidden;
+}
+
+@keyframes course-lightbox-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes course-lightbox-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+
+@keyframes course-lightbox-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-lightbox[open],
+  .course-lightbox::backdrop,
+  .course-lightbox.is-closing,
+  .course-lightbox.is-closing::backdrop {
+    animation-duration: 0.01s;
+  }
+}
