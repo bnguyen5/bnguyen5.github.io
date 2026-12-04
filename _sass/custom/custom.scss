@@ -848,46 +848,51 @@ table.course-honor-table {
   }
 }
 
-/* Course page: image lightbox (used for the poster session flyer). Links with
-   data-lightbox open here; without JS they still open the image in a new tab. */
+/* Course page: side-panel viewer for slides and the poster flyer. Clicking a
+   slide tag (or a link with data-viewer) slides a panel in on the right and the
+   page moves into the left half; on narrow screens the panel covers the page.
+   Without JS, or with Cmd/Ctrl-click, links still open in a new tab. */
 .course-tag--event::before {
   content: none;
 }
 
-.course-lightbox {
-  width: min(94vw, 880px);
-  max-width: none;
-  max-height: calc(100vh - 2rem);
-  padding: 0;
-  overflow: hidden;
-  color: #25312f;
-  border: 0;
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: 0 24px 60px rgba(37, 18, 72, 0.35);
+:root {
+  --course-viewer-w: 50vw;
 }
 
-.course-lightbox[open] {
+body {
+  transition: padding-right 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.course-viewer-open body {
+  padding-right: var(--course-viewer-w);
+}
+
+.course-viewer {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  right: 0;
   display: flex;
+  width: var(--course-viewer-w);
+  height: 100vh;
+  height: 100dvh;
   flex-direction: column;
-  animation: course-lightbox-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: #25312f;
+  background: #fff;
+  box-shadow: -12px 0 40px rgba(37, 18, 72, 0.18);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s;
 }
 
-.course-lightbox::backdrop {
-  background: rgba(37, 18, 72, 0.62);
-  backdrop-filter: blur(4px);
-  animation: course-lightbox-fade 0.24s ease-out;
+html.course-viewer-open .course-viewer {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
 }
 
-.course-lightbox.is-closing {
-  animation: course-lightbox-out 0.18s ease-in forwards;
-}
-
-.course-lightbox.is-closing::backdrop {
-  animation: course-lightbox-fade 0.18s ease-in reverse forwards;
-}
-
-.course-lightbox__bar {
+.course-viewer__bar {
   display: flex;
   gap: 0.75rem;
   padding: 0.7rem 0.8rem 0.7rem 1.1rem;
@@ -896,30 +901,36 @@ table.course-honor-table {
   background: linear-gradient(135deg, #3d1a78, #5733a0 58%, #078d70);
 }
 
-.course-lightbox__title {
+.course-viewer__title {
   flex: 1;
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
   font-size: 0.95rem;
   font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.course-lightbox__link,
-.course-lightbox__link:visited {
+.course-viewer__link,
+.course-viewer__link:visited {
   color: #fff !important;
   font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none !important;
+  white-space: nowrap;
   opacity: 0.85;
 }
 
-.course-lightbox__link:hover,
-.course-lightbox__link:focus {
+.course-viewer__link:hover,
+.course-viewer__link:focus {
   opacity: 1;
   text-decoration: underline !important;
 }
 
-.course-lightbox__close {
+.course-viewer__close {
   display: inline-flex;
+  flex: none;
   width: 2rem;
   height: 2rem;
   padding: 0;
@@ -935,57 +946,93 @@ table.course-honor-table {
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.course-lightbox__close:hover,
-.course-lightbox__close:focus-visible {
+.course-viewer__close:hover,
+.course-viewer__close:focus-visible {
   background: rgba(255, 255, 255, 0.3);
   transform: rotate(90deg);
 }
 
-.course-lightbox__body {
+.course-viewer__body {
+  position: relative;
+  flex: 1;
   overflow: auto;
   background: #f6f8f7;
   overscroll-behavior: contain;
 }
 
-.course-lightbox__img {
+.course-viewer__body::before {
+  content: "Loading…";
+  position: absolute;
+  top: 45%;
+  left: 0;
+  right: 0;
+  color: #687672;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.course-viewer__frame,
+.course-viewer__img {
+  position: relative;
   display: block;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.course-viewer.is-loaded .course-viewer__frame,
+.course-viewer.is-loaded .course-viewer__img {
+  opacity: 1;
+}
+
+.course-viewer__frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #f6f8f7;
+}
+
+.course-viewer__img {
   max-width: 100%;
-  max-height: calc(100vh - 6rem);
   margin: 0 auto;
   cursor: zoom-in;
 }
 
-/* Click the image to see it at full width and scroll through it. */
-.course-lightbox.is-zoomed .course-lightbox__img {
-  max-height: none;
-  width: 100%;
+/* Click the image to zoom in; click again to fit the panel width. */
+.course-viewer.is-zoomed .course-viewer__img {
+  max-width: none;
+  width: 200%;
   cursor: zoom-out;
 }
 
-html.course-lightbox-lock {
-  overflow: hidden;
+.course-viewer__frame[hidden],
+.course-viewer__img[hidden] {
+  display: none;
 }
 
-@keyframes course-lightbox-in {
-  from { opacity: 0; transform: translateY(12px) scale(0.96); }
-  to   { opacity: 1; transform: none; }
+/* The tag whose content is showing in the panel. */
+.course-tag.is-viewing {
+  color: #fff !important;
+  border-color: var(--course-purple);
+  background: var(--course-purple);
 }
 
-@keyframes course-lightbox-out {
-  from { opacity: 1; transform: none; }
-  to   { opacity: 0; transform: translateY(8px) scale(0.97); }
-}
+/* Narrow screens: no room for two halves, so the panel covers the page. */
+@media (max-width: 900px) {
+  :root {
+    --course-viewer-w: 100vw;
+  }
 
-@keyframes course-lightbox-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  html.course-viewer-open body {
+    padding-right: 0;
+    overflow: hidden;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .course-lightbox[open],
-  .course-lightbox::backdrop,
-  .course-lightbox.is-closing,
-  .course-lightbox.is-closing::backdrop {
-    animation-duration: 0.01s;
+  body,
+  .course-viewer,
+  html.course-viewer-open .course-viewer {
+    transition-duration: 0.01s;
   }
 }

@@ -218,7 +218,7 @@ hw5_url: "https://colab.research.google.com/drive/1Yvsr4wxEOWbJ1VSiDW8JaecIU8yko
           <tr class="course-week-start course-current-week"><td rowspan="3"><strong>14</strong><small>Multilingual and multimodal NLP</small><span class="course-current-week-label">Current week</span></td><td>Mon., Nov. 30</td><td><strong>Multilingual and low-resource NLP</strong></td><td class="course-materials-shared" rowspan="2">{% if page.w14d1_slides_url != "" %}<a class="course-tag course-tag--slides" href="{{ page.w14d1_slides_url }}" target="_blank" rel="noopener">W14D1</a>{% else %}<span class="course-tag course-tag--slides">W14D1</span>{% endif %} <a class="course-tag course-tag--reading" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11208141" target="_blank" rel="noopener">NLLB</a> <a class="course-tag course-tag--reading" href="https://arxiv.org/abs/1911.02116" target="_blank" rel="noopener">Optional: XLM-R</a> <a class="course-tag course-tag--reading" href="https://arxiv.org/abs/2305.15425" target="_blank" rel="noopener">Optional: Tokenizer unfairness</a></td><td>—</td></tr>
           <tr class="course-current-week"><td>Wed., Dec. 2</td><td><strong>Multilingual and low-resource NLP (cont.)</strong></td><td>{% if page.pm3_description_url != "" %}<a href="{{ page.pm3_description_url }}" target="_blank" rel="noopener"><strong>Poster for printing (PM3)</strong></a>{% else %}<strong>Poster for printing (PM3)</strong>{% endif %}<small>Due Thu., Dec. 3, 5 p.m.</small></td></tr>
           <tr class="course-current-week"><td>Fri., Dec. 4</td><td><strong>Speech recognition</strong></td><td>{% if page.w14d3_slides_url != "" %}<a class="course-tag course-tag--slides" href="{{ page.w14d3_slides_url }}" target="_blank" rel="noopener">W14D3</a>{% else %}<span class="course-tag course-tag--slides">W14D3</span>{% endif %} {% if page.w14d3_notebook_url != "" %}<a class="course-tag course-tag--notebook" href="{{ page.w14d3_notebook_url }}" target="_blank" rel="noopener">W14D3 Notebook</a>{% else %}<span class="course-tag course-tag--notebook">W14D3 Notebook</span>{% endif %} <a class="course-tag course-tag--reading" href="https://web.stanford.edu/~jurafsky/slp3/16.pdf" target="_blank" rel="noopener">SLP C16</a> <a class="course-tag course-tag--reading" href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener">Optional: Whisper</a></td><td>—</td></tr>
-          <tr class="course-week-start"><td rowspan="3">15</td><td>Mon., Dec. 7</td><td><strong>Poster session</strong> - joint evening session with CSE60556 <em>Large Language Model</em>, 6–8 p.m., Fitzpatrick 148 and the first-floor hallway; pizza and beverages provided. The regular daytime class will be canceled.</td><td>{% if page.poster_session_flyer_url != "" %}<a class="course-tag course-tag--slides course-tag--event" href="{{ page.poster_session_flyer_url | relative_url }}" target="_blank" rel="noopener" data-lightbox data-lightbox-title="NLP &amp; LLM Poster Session · Mon., Dec. 7">Event poster</a>{% else %}<span class="course-tag course-tag--slides course-tag--event">Event poster</span>{% endif %}</td><td>{% if page.pm3_description_url != "" %}<a href="{{ page.pm3_description_url }}" target="_blank" rel="noopener"><strong>Poster (PM3)</strong></a>{% else %}<strong>Poster (PM3)</strong>{% endif %}<small>Due Dec. 7</small></td></tr>
+          <tr class="course-week-start"><td rowspan="3">15</td><td>Mon., Dec. 7</td><td><strong>Poster session</strong> - joint evening session with CSE60556 <em>Large Language Model</em>, 6–8 p.m., Fitzpatrick 148 and the first-floor hallway; pizza and beverages provided. The regular daytime class will be canceled.</td><td>{% if page.poster_session_flyer_url != "" %}<a class="course-tag course-tag--slides course-tag--event" href="{{ page.poster_session_flyer_url | relative_url }}" target="_blank" rel="noopener" data-viewer="image" data-viewer-title="NLP &amp; LLM Poster Session · Mon., Dec. 7">✨ See the lineup</a>{% else %}<span class="course-tag course-tag--slides course-tag--event">✨ See the lineup</span>{% endif %}</td><td>{% if page.pm3_description_url != "" %}<a href="{{ page.pm3_description_url }}" target="_blank" rel="noopener"><strong>Poster (PM3)</strong></a>{% else %}<strong>Poster (PM3)</strong>{% endif %}<small>Due Dec. 7</small></td></tr>
           <tr><td>Wed., Dec. 9</td><td><strong>Conclusion</strong></td><td>—</td><td>{% if page.hw5_url != "" %}<a href="{{ page.hw5_url }}" target="_blank" rel="noopener"><strong>Homework 5</strong></a>{% else %}<strong>Homework 5</strong>{% endif %}<small>Due Dec. 9, 11:59 p.m. (hard deadline, no late submissions)</small></td></tr>
           <tr class="course-reading-day"><td>Thu., Dec. 10</td><td><strong>Reading days begin</strong></td><td>—</td><td>—</td></tr>
 
@@ -352,62 +352,99 @@ hw5_url: "https://colab.research.google.com/drive/1Yvsr4wxEOWbJ1VSiDW8JaecIU8yko
     <p>This course adapts and builds upon lecture materials, curriculum design, textbooks, and assignments developed by  David Chiang, Aarohi Srivastava, as well as educational resources from Dan Jurafsky, James H. Martin, and the Stanford NLP Group.</p>
   </aside>
 
-  <dialog class="course-lightbox" id="course-lightbox" aria-labelledby="course-lightbox-title">
-    <div class="course-lightbox__bar">
-      <p class="course-lightbox__title" id="course-lightbox-title"></p>
-      <a class="course-lightbox__link" href="#" target="_blank" rel="noopener">Open full size ↗</a>
-      <button class="course-lightbox__close" type="button" aria-label="Close">&times;</button>
+  <aside class="course-viewer" id="course-viewer" aria-labelledby="course-viewer-title" aria-hidden="true">
+    <div class="course-viewer__bar">
+      <p class="course-viewer__title" id="course-viewer-title"></p>
+      <a class="course-viewer__link" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+      <button class="course-viewer__close" type="button" aria-label="Close viewer">&times;</button>
     </div>
-    <div class="course-lightbox__body">
-      <img class="course-lightbox__img" alt="">
+    <div class="course-viewer__body">
+      <iframe class="course-viewer__frame" title="Slides" allow="fullscreen" allowfullscreen hidden></iframe>
+      <img class="course-viewer__img" alt="" hidden>
     </div>
-  </dialog>
+  </aside>
   <script>
     (function () {
-      var box = document.getElementById("course-lightbox");
-      if (!box || typeof box.showModal !== "function") return;  /* old browsers: links open in a new tab */
-      var img = box.querySelector(".course-lightbox__img");
-      var title = box.querySelector(".course-lightbox__title");
-      var full = box.querySelector(".course-lightbox__link");
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var panel = document.getElementById("course-viewer");
+      if (!panel) return;
+      var root = document.documentElement;
+      var title = panel.querySelector(".course-viewer__title");
+      var full = panel.querySelector(".course-viewer__link");
+      var frame = panel.querySelector(".course-viewer__frame");
+      var img = panel.querySelector(".course-viewer__img");
+      var current = null;
+      var narrow = window.matchMedia("(max-width: 900px)");
 
-      var timer;
+      /* Drive and Google Slides links can be embedded through their /preview page. */
+      function embedUrl(href) {
+        var m = href.match(/^https:\/\/(drive\.google\.com\/file|docs\.google\.com\/presentation)\/d\/([\w-]+)/);
+        return m ? "https://" + m[1] + "/d/" + m[2] + "/preview" : null;
+      }
+
+      function viewable(link) {
+        if (link.dataset.viewer === "image") return { type: "image", src: link.href };
+        if (!link.classList.contains("course-tag--slides") && link.dataset.viewer !== "frame") return null;
+        var src = embedUrl(link.href);
+        if (!src || narrow.matches) return null;  /* on phones, slides open in Drive itself */
+        return { type: "frame", src: src };
+      }
+
+      function open(link, item) {
+        if (current) current.classList.remove("is-viewing");
+        current = link;
+        link.classList.add("is-viewing");
+        title.textContent = link.dataset.viewerTitle || link.textContent;
+        full.href = link.href;
+        panel.classList.remove("is-loaded", "is-zoomed");
+        frame.hidden = item.type !== "frame";
+        img.hidden = item.type !== "image";
+        var el = item.type === "image" ? img : frame;
+        if (item.type === "image") img.alt = title.textContent;
+        frame.removeAttribute("src");
+        el.onload = function () { panel.classList.add("is-loaded"); };
+        el.src = item.src;
+        panel.querySelector(".course-viewer__body").scrollTop = 0;
+        panel.setAttribute("aria-hidden", "false");
+        if (!root.classList.contains("course-viewer-open")) anchor(link);
+        root.classList.add("course-viewer-open");
+      }
+
+      /* While the page narrows or widens, keep the clicked link where it was on screen. */
+      function anchor(link) {
+        var start = link.getBoundingClientRect().top, t0 = performance.now();
+        (function step() {
+          var d = link.getBoundingClientRect().top - start;
+          if (Math.abs(d) > 1) window.scrollBy(0, d);
+          if (performance.now() - t0 < 700) requestAnimationFrame(step);
+        })();
+      }
 
       function close() {
-        if (!box.open || box.classList.contains("is-closing")) return;
-        if (reduce.matches) return finish();
-        box.classList.add("is-closing");
-        box.addEventListener("animationend", onEnd);
-        timer = setTimeout(finish, 300);  /* in case animationend never fires */
-      }
-      function onEnd(e) {
-        if (e.animationName === "course-lightbox-out") finish();
-      }
-      function finish() {
-        clearTimeout(timer);
-        box.removeEventListener("animationend", onEnd);
-        box.classList.remove("is-closing", "is-zoomed");
-        if (box.open) box.close();
-        document.documentElement.classList.remove("course-lightbox-lock");
+        if (!root.classList.contains("course-viewer-open")) return;
+        if (current) anchor(current);
+        root.classList.remove("course-viewer-open");
+        panel.setAttribute("aria-hidden", "true");
+        if (current) { current.classList.remove("is-viewing"); current.focus({ preventScroll: true }); }
+        current = null;
+        setTimeout(function () {
+          if (!root.classList.contains("course-viewer-open")) { frame.removeAttribute("src"); img.removeAttribute("src"); }
+        }, 400);
       }
 
-      document.querySelectorAll("a[data-lightbox]").forEach(function (link) {
-        link.addEventListener("click", function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;  /* let new-tab clicks through */
-          e.preventDefault();
-          title.textContent = link.dataset.lightboxTitle || link.textContent;
-          img.src = link.href;
-          img.alt = title.textContent;
-          full.href = link.href;
-          document.documentElement.classList.add("course-lightbox-lock");
-          box.showModal();
-        });
-      });
+      /* Capture phase, so the theme's own image popup never sees these clicks. */
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest && e.target.closest(".course-page a[href]");
+        if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        var item = viewable(link);
+        if (!item) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (link === current) close(); else open(link, item);
+      }, true);
 
-      box.querySelector(".course-lightbox__close").addEventListener("click", close);
-      box.addEventListener("cancel", function (e) { e.preventDefault(); close(); });  /* Esc */
-      box.addEventListener("click", function (e) { if (e.target === box) close(); });  /* backdrop */
-      img.addEventListener("click", function () { box.classList.toggle("is-zoomed"); });
+      panel.querySelector(".course-viewer__close").addEventListener("click", close);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      img.addEventListener("click", function () { panel.classList.toggle("is-zoomed"); });
     })();
   </script>
 </div>
